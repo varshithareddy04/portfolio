@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Portfolio | Kalla Varshitha</title>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    html{
+      scroll-behavior:smooth;
+    }
+
+    body{
+      font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background:#f5f7fa;
+      color:#333;
+      line-height:1.6;
+    }
+
+    /* Header */
+
+    header{
+      background:linear-gradient(135deg,#667eea,#764ba2);
+      color:white;
+      padding:4rem 2rem;
+    }
+
+    .header-container{
+      max-width:1200px;
+      margin:auto;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:40px;
+    }
+
+    /* Left Text */
+
+    .header-text{
+      flex:1;
+    }
+
+    .header-text h1{
+      font-size:3.5rem;
+      margin-bottom:15px;
+    }
+
+    .header-text p{
+      font-size:1.3rem;
+      line-height:1.8;
+    }
+
+    /* Right Image */
+
+    .header-image{
+      flex:1;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+    }
+
+    /* Profile Image */
+
+    .header-image img{
+
+      width:260px;
+      height:260px;
+
+      object-fit:cover;
+
+      border-radius:50%;
+
+      border:8px solid #ffffff;
+
+      box-shadow:
+      0 0 15px #ffffff,
+      0 0 30px #667eea,
+      0 0 45px #764ba2;
+
+      transition:0.4s ease;
+
+    }
+
+    .header-image img:hover{
+
+      transform:scale(1.05);
+
+      box-shadow:
+      0 0 20px #ffffff,
+      0 0 40px #667eea,
+      0 0 60px #764ba2;
+
+    }
+
+    /* Navbar */
+
+    nav{
+      background:white;
+      padding:15px;
+      position:sticky;
+      top:0;
+      z-index:1000;
+      box-shadow:0 2px 10px rgba(0,0,0,0.1);
+    }
+
+    nav ul{
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      flex-wrap:wrap;
+      gap:30px;
+      list-style:none;
+    }
+
+    nav ul li a{
+      text-decoration:none;
+      color:#444;
+      font-weight:600;
+      transition:0.3s;
+    }
+
+    nav ul li a:hover{
+      color:#667eea;
+    }
+
+    /* Sections */
+
+    section{
+      max-width:1000px;
+      margin:2rem auto;
+      padding:1rem 2rem;
+    }
+
+    h2{
+      color:#444;
+      border-bottom:3px solid #667eea;
+      display:inline-block;
+      margin-bottom:1rem;
+    }
+
+    /* Cards */
+
+    .about,
+    .skills,
+    .projects,
+    .experience,
+    .achievements,
+    .contact{
+
+      background:white;
+
+      padding:2rem;
+
+      border-radius:15px;
+
+      box-shadow:0 4px 10px rgba(0,0,0,0.1);
+
+      margin-bottom:2rem;
+
+      transition:0.3s;
+
+    }
+
+    .about:hover,
+    .skills:hover,
+    .projects:hover,
+    .experience:hover,
+    .achievements:hover,
+    .contact:hover{
+
+      transform:translateY(-5px);
+
+    }
+
+    /* Skills */
+
+    .skills ul,
+    .achievements ul{
+
+      display:grid;
+
+      grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+
+      gap:15px;
+
+      list-style:none;
+
+      padding:0;
+
+    }
+
+    .skills li,
+    .achievements li{
+
+      background:#f0f3ff;
+
+      padding:12px;
+
+      border-radius:8px;
+
+      text-align:center;
+
+      transition:0.3s;
+
+    }
+
+    .skills li:hover,
+    .achievements li:hover{
+
+      background:#667eea;
+
+      color:white;
+
+    }
+
+    /* Projects */
+
+    .projects .card{
+
+      background:#fafafa;
+
+      border:1px solid #ddd;
+
+      border-radius:10px;
+
+      padding:1rem;
+
+      margin-bottom:1rem;
+
+      transition:0.3s;
+
+    }
+
+    .projects .card:hover{
+
+      transform:translateY(-5px);
+
+      box-shadow:0 6px 12px rgba(0,0,0,0.15);
+
+    }
+
+    /* Contact Buttons */
+
+    .contact a{
+
+      display:inline-block;
+
+      margin:0.5rem;
+
+      padding:0.8rem 1.4rem;
+
+      background:#667eea;
+
+      color:white;
+
+      text-decoration:none;
+
+      border-radius:8px;
+
+      transition:0.3s;
+
+    }
+
+    .contact a:hover{
+
+      background:#764ba2;
+
+    }
+
+    /* Footer */
+
+    footer{
+
+      text-align:center;
+
+      background:#667eea;
+
+      color:white;
+
+      padding:20px;
+
+      margin-top:40px;
+
+    }
+
+    /* Responsive */
+
+    @media(max-width:768px){
+
+      .header-container{
+
+        flex-direction:column-reverse;
+
+        text-align:center;
+
+      }
+
+      .header-text h1{
+
+        font-size:2.5rem;
+
+      }
+
+      .header-text p{
+
+        font-size:1.1rem;
+
+      }
+
+      .header-image img{
+
+        width:200px;
+        height:200px;
+
+      }
+
+      nav ul{
+
+        gap:15px;
+
+      }
+
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+  <!-- Header -->
+
+  <header>
+
+    <div class="header-container">
+
+      <!-- Left Side -->
+
+      <div class="header-text">
+
+        <h1>Kalla Varshitha</h1>
+
+        <p>
+
+          Computer Science Student |
+          Data Analyst |
+          Aspiring Software Engineer
+
+        </p>
+
+      </div>
+
+      <!-- Right Side -->
+
+      <div class="header-image">
+
+        <img src="images/profile.jpg" alt="Profile Photo">
+
+      </div>
+
+    </div>
+
+  </header>
+
+  <!-- Navbar -->
+
+  <nav>
+
+    <ul>
+
+      <li><a href="#about">About</a></li>
+
+      <li><a href="#skills">Skills</a></li>
+
+      <li><a href="#projects">Projects</a></li>
+
+      <li><a href="#experience">Experience</a></li>
+
+      <li><a href="#achievements">Certificates</a></li>
+
+      <li><a href="#contact">Contact</a></li>
+
+    </ul>
+
+  </nav>
+
+  <!-- About -->
+
+  <section id="about" class="about">
+
+    <h2>👩‍💻 About Me</h2>
+
+    <p>
+
+      Hi, I’m <strong>Kalla Varshitha</strong>,
+      a focused B.Tech Computer Science student passionate about
+      AI, Web Development, Cybersecurity, and Software Engineering.
+
+    </p>
+
+    <br>
+
+    <ul>
+
+      <li>🤖 AI Developer Intern at VISWAM.AI, IIIT Hyderabad</li>
+
+      <li>💡 Interested in Machine Learning, Data Analysis, and Web Technologies</li>
+
+      <li>🚀 Passionate about building real-world software solutions</li>
+
+    </ul>
+
+  </section>
+
+  <!-- Skills -->
+
+  <section id="skills" class="skills">
+
+    <h2>🛠️ Skills</h2>
+
+    <ul>
+
+      <li>Python, Java, C, DSA</li>
+
+      <li>HTML, CSS</li>
+
+      <li>DBMS, SQL</li>
+
+      <li>Git, GitHub</li>
+
+      <li>Docker, Jenkins</li>
+
+      <li>Power BI, Tableau</li>
+
+      <li>Problem Solving</li>
+
+      <li>Communication & Leadership</li>
+
+    </ul>
+
+  </section>
+
+  <!-- Projects -->
+
+  <section id="projects" class="projects">
+
+    <h2>📂 Projects</h2>
+
+    <div class="card">
+
+      <strong>CyberSphereX – Web Security Platform</strong><br>
+
+      Developed a cybersecurity platform using Python and Flask
+      to scan website URLs, detect vulnerabilities,
+      and generate security reports.
+
+    </div>
+
+    <div class="card">
+
+      <strong>Travel Cost Minimization in Smart Cities</strong><br>
+
+      Developed a solution to identify cost-efficient travel routes
+      by optimizing distance and fuel usage.
+
+    </div>
+
+    <div class="card">
+
+      <strong>FarmConnect – Smart Agriculture Marketplace & Advisory System</strong><br>
+
+      Developed a smart agriculture marketplace using Python
+      and Flask to connect farmers and buyers.
+
+    </div>
+
+  </section>
+
+  <!-- Experience -->
+
+  <section id="experience" class="experience">
+
+    <h2>💼 Experience</h2>
+
+    <p>
+
+      <strong>AI Developer Intern – VISWAM.AI, IIIT Hyderabad</strong><br>
+
+      Aug 2025 – Sep 2025
+
+    </p>
+
+    <br>
+
+    <p>
+
+      Built Python-based ML models on datasets of 10,000+ records,
+      improving model accuracy by 12% through feature engineering
+      and hyperparameter tuning while collaborating in an Agile team.
+
+    </p>
+
+  </section>
+
+  <!-- Achievements -->
+
+  <section id="achievements" class="achievements">
+
+    <h2>🏆 Certifications & Achievements</h2>
+
+    <ul>
+
+      <li>C Programming – Cisco Networking Academy</li>
+
+      <li>Tableau Software – 365 Data Science</li>
+
+      <li>SQL – HackerRank</li>
+
+      <li>Participated in Hackathons & AI Projects</li>
+
+    </ul>
+
+  </section>
+
+  <!-- Contact -->
+
+  <section id="contact" class="contact">
+
+    <h2>📬 Contact</h2>
+
+    <a href="https://www.linkedin.com/in/varshithareddy4">
+      LinkedIn
+    </a>
+
+    <a href="https://github.com/varshithareddy04">
+      GitHub
+    </a>
+
+    <a href="mailto:kallavarshitha2005@gmail.com">
+      Email
+    </a>
+
+  </section>
+
+  <!-- Footer -->
+
+  <footer>
+
+    © 2026 Kalla Varshitha | Portfolio Website
+
+  </footer>
+
+</body>
+
+</html>
